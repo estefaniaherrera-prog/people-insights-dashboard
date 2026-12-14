@@ -504,10 +504,10 @@
     <div class="active-filters" id="active-filters-top"></div>
     <!-- HC TOTAL BANNER -->
     <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;">
-      <span style="font-size:38px;font-weight:900;color:var(--text-primary);letter-spacing:-1px;" id="hc-banner-num">1,250</span>
+      <span style="font-size:38px;font-weight:900;color:var(--text-primary);letter-spacing:-1px;" id="hc-banner-num">1,258</span>
       <span style="font-size:14px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;">HC Total</span>
-      <span style="font-size:13px;font-weight:600;color:var(--green);background:var(--green-light);padding:2px 10px;border-radius:99px;" id="hc-banner-delta">+40 vs Oct · +3.3%</span>
-      <span style="font-size:12px;color:var(--text-muted);margin-left:4px;" id="hc-banner-period">Nov 30, 2026</span>
+      <span style="font-size:13px;font-weight:600;color:var(--green);background:var(--green-light);padding:2px 10px;border-radius:99px;" id="hc-banner-delta">+8 vs Nov · +0.6%</span>
+      <span style="font-size:12px;color:var(--text-muted);margin-left:4px;" id="hc-banner-period">Dec 14, 2026</span>
     </div>
     <div class="filter-bar">
       <span class="filter-label">
@@ -578,7 +578,8 @@
             <option value="20">Aug 31</option>
             <option value="21">Sep 30</option>
             <option value="22">Oct 31</option>
-            <option value="23" selected>Nov 30</option>
+            <option value="23">Nov 30</option>
+            <option value="24" selected>Dec 14</option>
           </select>
         </div>
         <div id="hc-country-bars"></div>
@@ -600,7 +601,8 @@
             <option value="Aug 2026">Aug 2026</option>
             <option value="Sep 2026">Sep 2026</option>
             <option value="Oct 2026">Oct 2026</option>
-            <option value="Nov 2026" selected>Nov 2026</option>
+            <option value="Nov 2026">Nov 2026</option>
+            <option value="Dec 2026" selected>Dec 2026</option>
           </select>
         </div>
         <div id="movements-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
@@ -715,132 +717,132 @@
 <script>
 // ─── GENDER BY LEVEL (Jun 22, 2026, from HC snapshot) ────────────────────────
 const GENDER_BY_LEVEL_MAY26 = [
-  { label:"1a",    total:118, f:48, m:69, nb:0, ns:1 },
-  { label:"1b",    total:111, f:55, m:56, nb:0, ns:0 },
-  { label:"1c",    total:100, f:50, m:50, nb:0, ns:0 },
-  { label:"2a",    total:140, f:65, m:75, nb:0, ns:0 },
-  { label:"2b",    total:127, f:69, m:58, nb:0, ns:0 },
+  { label:"1a",    total:122, f:49, m:72, nb:0, ns:1 },
+  { label:"1b",    total:112, f:57, m:55, nb:0, ns:0 },
+  { label:"1c",    total:101, f:50, m:51, nb:0, ns:0 },
+  { label:"2a",    total:141, f:66, m:75, nb:0, ns:0 },
+  { label:"2b",    total:130, f:72, m:57, nb:0, ns:1 },
   { label:"2c",    total:75, f:36, m:39, nb:0, ns:0 },
-  { label:"3a",    total:115, f:52, m:63, nb:0, ns:0 },
-  { label:"3b",    total:112, f:55, m:57, nb:0, ns:0 },
-  { label:"3c",    total:54, f:25, m:29, nb:0, ns:0 },
-  { label:"4a",    total:77, f:30, m:47, nb:0, ns:0 },
-  { label:"4b",    total:62, f:20, m:42, nb:0, ns:0 },
+  { label:"3a",    total:115, f:50, m:65, nb:0, ns:0 },
+  { label:"3b",    total:114, f:56, m:58, nb:0, ns:0 },
+  { label:"3c",    total:53, f:25, m:28, nb:0, ns:0 },
+  { label:"4a",    total:76, f:30, m:46, nb:0, ns:0 },
+  { label:"4b",    total:63, f:20, m:43, nb:0, ns:0 },
   { label:"4c",    total:34, f:7, m:27, nb:0, ns:0 },
-  { label:"5a",    total:36, f:12, m:24, nb:0, ns:0 },
+  { label:"5a",    total:37, f:13, m:24, nb:0, ns:0 },
   { label:"5b",    total:23, f:8, m:15, nb:0, ns:0 },
   { label:"5c",    total:15, f:5, m:10, nb:0, ns:0 },
-  { label:"6a",    total:15, f:2, m:13, nb:0, ns:0 },
-  { label:"6b",    total:5, f:1, m:4, nb:0, ns:0 },
-  { label:"E",     total:20, f:3, m:16, nb:1, ns:0 },
+  { label:"6a",    total:14, f:2, m:12, nb:0, ns:0 },
+  { label:"6b",    total:4, f:0, m:4, nb:0, ns:0 },
+  { label:"E",     total:20, f:4, m:15, nb:1, ns:0 },
   { label:"Intern",total:8, f:7, m:1, nb:0, ns:0 },
 ];
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 const DATA = {
   hcByDept: {
-    "Go To Market":         { hc:607, attr:0.99, vol:0.33, invol:0.66 },
-    "Operations":           { hc:240, attr:1.67, vol:1.25, invol:0.42 },
-    "Product Development":  { hc:178, attr:0.0, vol:0.0, invol:0.0 },
-    "Finance":              { hc:82,  attr:1.22, vol:0.0, invol:1.22 },
-    "Financial Products":   { hc:64,  attr:0.0, vol:0.0, invol:0.0 },
-    "People":               { hc:48,  attr:0.0, vol:0.0, invol:0.0 },
-    "Counsel":              { hc:29,  attr:3.45, vol:0.0, invol:3.45 },
+    "Go To Market":         { hc:609, attr:1.15, vol:0.49, invol:0.66 },
+    "Operations":           { hc:247, attr:0.0, vol:0.0, invol:0.0 },
+    "Product Development":  { hc:175, attr:0.0, vol:0.0, invol:0.0 },
+    "Finance":              { hc:83,  attr:1.2, vol:0.0, invol:1.2 },
+    "Financial Products":   { hc:63,  attr:3.17, vol:1.59, invol:1.59 },
+    "People":               { hc:49,  attr:0.0, vol:0.0, invol:0.0 },
+    "Counsel":              { hc:30,  attr:3.33, vol:0.0, invol:3.33 },
     "Corporate Admin":      { hc:2,   attr:0.0, vol:0.0, invol:0.0 },
   },
   hcByLevel: {
-    "1a": { hc:118}, "1b": { hc:111}, "1c": { hc:100},
-    "2a": { hc:140}, "2b": { hc:127}, "2c": { hc:75 },
-    "3a": { hc:115}, "3b": { hc:112}, "3c": { hc:54 },
-    "4a": { hc:77 }, "4b": { hc:62 }, "4c": { hc:34 },
-    "5a": { hc:36 }, "5b": { hc:23 }, "5c": { hc:15 },
-    "6a": { hc:15 }, "6b": { hc:5  }, "E": { hc:20 },
+    "1a": { hc:122}, "1b": { hc:112}, "1c": { hc:101},
+    "2a": { hc:141}, "2b": { hc:130}, "2c": { hc:75 },
+    "3a": { hc:115}, "3b": { hc:114}, "3c": { hc:53 },
+    "4a": { hc:76 }, "4b": { hc:63 }, "4c": { hc:34 },
+    "5a": { hc:37 }, "5b": { hc:23 }, "5c": { hc:15 },
+    "6a": { hc:14 }, "6b": { hc:4  }, "E": { hc:20 },
     "Intern":         { hc:8   },
   },
-  hcByPais: { "Mexico":402,"Colombia":185,"Brazil":169,"United States":104,"Peru":84,"Philippines":77 },
+  hcByPais: { "Mexico":405,"Colombia":185,"Brazil":170,"United States":102,"Peru":85,"Philippines":77 },
   gender: {
-    default: { f:552, m:696, nb:1, ns:1, total:1250 },
+    default: { f:558, m:697, nb:1, ns:2, total:1258 },
     // By Department (parent)
     "Corporate Admin":         { f:1, m:0, nb:1, ns:0, total:2 },
-    "Counsel":                 { f:20, m:9, nb:0, ns:0, total:29 },
-    "Finance":                 { f:44, m:38, nb:0, ns:0, total:82 },
-    "Financial Products":      { f:22, m:42, nb:0, ns:0, total:64 },
-    "Go To Market":            { f:282, m:325, nb:0, ns:0, total:607 },
-    "Operations":              { f:114, m:125, nb:0, ns:1, total:240 },
-    "People":                  { f:39, m:9, nb:0, ns:0, total:48 },
-    "Product Development":     { f:30, m:148, nb:0, ns:0, total:178 },
+    "Counsel":                 { f:20, m:10, nb:0, ns:0, total:30 },
+    "Finance":                 { f:45, m:38, nb:0, ns:0, total:83 },
+    "Financial Products":      { f:22, m:41, nb:0, ns:0, total:63 },
+    "Go To Market":            { f:285, m:324, nb:0, ns:0, total:609 },
+    "Operations":              { f:116, m:129, nb:0, ns:2, total:247 },
+    "People":                  { f:39, m:10, nb:0, ns:0, total:49 },
+    "Product Development":     { f:30, m:145, nb:0, ns:0, total:175 },
     // By Level
     "Intern":                  { f:7, m:1, nb:0, ns:0, total:8 },
     // By Country
-    "Brazil":                  { f:89, m:80, nb:0, ns:0, total:169 },
+    "Brazil":                  { f:90, m:80, nb:0, ns:0, total:170 },
     "China":                   { f:2, m:5, nb:0, ns:0, total:7 },
     "Colombia":                { f:82, m:103, nb:0, ns:0, total:185 },
-    "Ecuador":                 { f:31, m:38, nb:0, ns:0, total:69 },
+    "Ecuador":                 { f:31, m:39, nb:0, ns:0, total:70 },
     "India":                   { f:4, m:7, nb:0, ns:0, total:11 },
-    "Indonesia":               { f:16, m:28, nb:0, ns:0, total:44 },
-    "Mexico":                  { f:170, m:232, nb:0, ns:0, total:402 },
+    "Indonesia":               { f:18, m:30, nb:0, ns:0, total:48 },
+    "Mexico":                  { f:172, m:232, nb:0, ns:1, total:405 },
     "Panama":                  { f:16, m:9, nb:0, ns:0, total:25 },
-    "Peru":                    { f:37, m:47, nb:0, ns:0, total:84 },
+    "Peru":                    { f:38, m:47, nb:0, ns:0, total:85 },
     "Philippines":             { f:34, m:43, nb:0, ns:0, total:77 },
     "South Africa":            { f:42, m:30, nb:0, ns:1, total:73 },
-    "United States":           { f:29, m:74, nb:1, ns:0, total:104 },
+    "United States":           { f:29, m:72, nb:1, ns:0, total:102 },
     // By Employment Type
-    "Salaried, full-time":     { f:545, m:695, nb:1, ns:1, total:1242 },
+    "Salaried, full-time":     { f:551, m:696, nb:1, ns:2, total:1250 },
     "Salaried, part-time":     { f:1, m:1, nb:0, ns:0, total:2 },
   },
   tenure: {
     default: [
-      { label:"0–6m",  val:255, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:221, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:279, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:391, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:104, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"0–6m",  val:254, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:230, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:277, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:364, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:133, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     // By Department
     "Go To Market": [
-      { label:"0–6m",  val:120, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:124, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:145, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:187, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:31, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"0–6m",  val:118, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:127, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:142, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:173, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:49, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Operations": [
       { label:"0–6m",  val:56, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:23, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:29, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:50, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:90, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:21, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"2–5y",  val:85, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:27, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Product Development": [
-      { label:"0–6m",  val:32, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:24, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:34, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:55, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:33, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"0–6m",  val:31, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:26, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:33, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:48, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:37, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Finance": [
-      { label:"0–6m",  val:13, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:14, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"0–6m",  val:15, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:13, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:19, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
       { label:"2–5y",  val:30, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
       { label:"5y+",   val:6, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Financial Products": [
       { label:"0–6m",  val:18, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:12, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:13, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:14, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:7, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"6m–1y", val:10, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:14, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:13, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:8, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "People": [
-      { label:"0–6m",  val:8, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:16, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:10, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"0–6m",  val:9, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:15, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:11, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
       { label:"2–5y",  val:10, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
       { label:"5y+",   val:4, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Counsel": [
-      { label:"0–6m",  val:8, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:8, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"0–6m",  val:7, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:10, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:8, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
       { label:"2–5y",  val:4, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
       { label:"5y+",   val:1, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
@@ -854,71 +856,71 @@ const DATA = {
     ],
     // By Country
     "Mexico": [
-      { label:"0–6m",  val:84, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:80, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:82, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:119, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:37, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"0–6m",  val:81, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:87, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:80, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:112, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:45, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Brazil": [
       { label:"0–6m",  val:29, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:38, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:39, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:48, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:50, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:4, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"2–5y",  val:47, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:7, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Colombia": [
-      { label:"0–6m",  val:35, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"0–6m",  val:33, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"6m–1y", val:26, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:44, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:70, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:10, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"1–2y",  val:45, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:68, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:13, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "United States": [
-      { label:"0–6m",  val:16, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"0–6m",  val:17, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"6m–1y", val:13, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:11, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:33, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:31, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"2–5y",  val:29, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:32, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Peru": [
-      { label:"0–6m",  val:10, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:16, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:14, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:43, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:1, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"0–6m",  val:11, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:15, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:15, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:36, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:8, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "South Africa": [
       { label:"0–6m",  val:9, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"6m–1y", val:5, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:28, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"1–2y",  val:27, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
       { label:"2–5y",  val:19, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:12, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:13, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Ecuador": [
-      { label:"0–6m",  val:13, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:8, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"0–6m",  val:14, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:7, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:9, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:34, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"2–5y",  val:35, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
       { label:"5y+",   val:5, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Philippines": [
       { label:"0–6m",  val:21, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"6m–1y", val:19, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:34, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:3, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"1–2y",  val:33, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:4, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
       { label:"5y+",   val:0, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Panama": [
       { label:"0–6m",  val:3, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"6m–1y", val:3, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:2, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:17, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:0, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"2–5y",  val:11, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:6, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Indonesia": [
-      { label:"0–6m",  val:29, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:10, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"0–6m",  val:30, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:13, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
       { label:"1–2y",  val:4, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
       { label:"2–5y",  val:1, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
       { label:"5y+",   val:0, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
@@ -939,11 +941,11 @@ const DATA = {
     ],
     // By Employment Type
     "Salaried, full-time": [
-      { label:"0–6m",  val:252, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"6m–1y", val:220, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
-      { label:"1–2y",  val:276, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
-      { label:"2–5y",  val:390, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
-      { label:"5y+",   val:104, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"0–6m",  val:251, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"6m–1y", val:229, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
+      { label:"1–2y",  val:274, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"medium" },
+      { label:"2–5y",  val:363, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
+      { label:"5y+",   val:133, color:"linear-gradient(180deg,#a3cc6a,#85b846)", risk:"low" },
     ],
     "Salaried, part-time": [
       { label:"0–6m",  val:1, color:"linear-gradient(180deg,#7d8ad9,#4e60c6)", risk:"high" },
@@ -1016,42 +1018,43 @@ const DATA = {
     { m:"Aug  26",  exits:21, vol:8,  invol:13, avgHC:1150, pct:1.83, early:2  },
     { m:"Sep  26",  exits:19, vol:8,  invol:11, avgHC:1183.0, pct:1.61, early:5  },
     { m:"Oct  26",  exits:22, vol:6,  invol:16, avgHC:1200.5, pct:1.83, early:5  },
-    { m:"Nov  26",  exits:12, vol:5,  invol:7,  avgHC:1230.5, pct:0.98, early:4  }
+    { m:"Nov  26",  exits:12, vol:5,  invol:7,  avgHC:1230.5, pct:0.98, early:4  },
+    { m:"Dec  26",  exits:11, vol:4,  invol:7,  avgHC:1254.0, pct:0.88, early:3  }
   ]
 };
 // ─── HC MONTHLY BREAKDOWNS ────────────────────────────────────────────────────
 const HC_BY_DEPT = {
   // Parent departments (May 25 – Jun 22 '26), index 0=May25 … 12=May26, 13=Jun22'26
-  "Go To Market": [351,367,385,398,416,435,434,438,445,455,484,504,519,534,548,574,580,589,607],
-  "Operations": [151,154,161,160,162,164,166,161,165,167,164,167,199,207,212,217,226,233,240],
-  "Product Development": [8,10,8,7,7,9,115,114,119,117,119,124,156,160,163,169,174,173,178],
-  "Finance": [63,66,62,61,61,60,62,60,62,59,61,64,77,77,76,77,77,78,82],
-  "Financial Products": [20,21,24,27,28,28,29,27,26,27,28,29,51,54,52,59,62,62,64],
-  "People": [17,17,17,19,20,21,21,20,21,21,22,22,40,41,41,45,46,45,48],
-  "Counsel": [14,13,13,15,15,16,17,19,21,17,18,18,25,27,26,26,28,28,29],
+  "Go To Market": [351,367,385,398,416,435,434,438,445,455,484,504,519,534,548,574,580,589,607,609],
+  "Operations": [151,154,161,160,162,164,166,161,165,167,164,167,199,207,212,217,226,233,240,247],
+  "Product Development": [8,10,8,7,7,9,115,114,119,117,119,124,156,160,163,169,174,173,178,175],
+  "Finance": [63,66,62,61,61,60,62,60,62,59,61,64,77,77,76,77,77,78,82,83],
+  "Financial Products": [20,21,24,27,28,28,29,27,26,27,28,29,51,54,52,59,62,62,64,63],
+  "People": [17,17,17,19,20,21,21,20,21,21,22,22,40,41,41,45,46,45,48,49],
+  "Counsel": [14,13,13,15,15,16,17,19,21,17,18,18,25,27,26,26,28,28,29,30],
   // Sub-departments
-  "Sales": [249,260,270,280,292,301,297,298,297,299,320,335,338,341,348,349,352,354,365],
-  "Merchant Operations": [74,77,80,82,90,99,105,107,114,117,121,122,122,147,156,164,170,175,178],
-  "Core Engineering": [1,3,1,0,0,0,92,92,92,93,94,98,100,108,111,118,121,123,127],
-  "Global Clerk Support": [66,66,69,68,67,67,66,66,69,71,71,73,73,75,72,70,70,73,75],
-  "Marketing": [28,30,35,36,34,35,32,33,34,39,43,47,47,46,52,61,58,0,54],
-  "Global General Support": [39,40,44,42,42,42,43,41,44,43,42,43,43,50,57,58,62,63,63],
-  "FPA and Treasury": [23,25,27,28,31,36,36,35,36,33,34,35,35,36,35,36,37,38,40],
-  "Global Tools and Metrics": [27,27,27,28,29,31,31,30,29,29,31,30,30,32,31,35,38,40,38],
-  "Accounting": [40,41,35,33,30,24,26,25,26,26,27,29,31,31,30,30,29,30,31],
-  "Product and UX": [7,7,7,7,7,8,23,22,24,24,25,26,27,28,29,28,28,26,27],
-  "Global Collections": [19,21,21,25,25,25,26,24,23,24,20,21,21,21,22,22,22,20,21],
-  "Legal": [14,13,13,15,15,16,17,19,21,17,18,18,17,24,23,23,25,24,23],
+  "Sales": [249,260,270,280,292,301,297,298,297,299,320,335,338,341,348,349,352,354,365,368],
+  "Merchant Operations": [74,77,80,82,90,99,105,107,114,117,121,122,122,147,156,164,170,175,178,177],
+  "Core Engineering": [1,3,1,0,0,0,92,92,92,93,94,98,100,108,111,118,121,123,127,126],
+  "Global Clerk Support": [66,66,69,68,67,67,66,66,69,71,71,73,73,75,72,70,70,73,75,78],
+  "Marketing": [28,30,35,36,34,35,32,33,34,39,43,47,47,46,52,61,58,0,54,52],
+  "Global General Support": [39,40,44,42,42,42,43,41,44,43,42,43,43,50,57,58,62,63,63,64],
+  "FPA and Treasury": [23,25,27,28,31,36,36,35,36,33,34,35,35,36,35,36,37,38,40,40],
+  "Global Tools and Metrics": [27,27,27,28,29,31,31,30,29,29,31,30,30,32,31,35,38,40,38,38],
+  "Accounting": [40,41,35,33,30,24,26,25,26,26,27,29,31,31,30,30,29,30,31,32],
+  "Product and UX": [7,7,7,7,7,8,23,22,24,24,25,26,27,28,29,28,28,26,27,25],
+  "Global Collections": [19,21,21,25,25,25,26,24,23,24,20,21,21,21,22,22,22,20,21,23],
+  "Legal": [14,13,13,15,15,16,17,19,21,17,18,18,17,24,23,23,25,24,23,23],
 };
 // Real exits per dept per month (index 0=May25 … 11=Apr26, 12=Jun26), from Rippling data
 const EXITS_BY_DEPT = {
-  "Go To Market":        [10,13,10,8,5,7,11,7,10,11,9,9,10,10,10,7,6],
-  "Operations":          [5,6,4,3,5,2,2,5,3,4,4,4,3,3,3,5,4],
-  "Product Development": [2,1,1,0,0,1,0,2,3,0,5,1,1,2,2,5,0],
-  "Finance":             [0,2,2,3,3,2,1,2,0,0,1,2,2,1,3,1,1],
-  "Financial Products":  [1,1,3,3,1,0,1,0,0,0,1,1,1,3,0,2,0],
-  "People":              [0,0,1,0,0,3,0,1,0,1,0,0,1,1,0,1,0],
-  "Counsel":             [0,1,0,0,1,0,1,0,1,1,1,1,0,1,1,1,1],
+  "Go To Market":        [10,13,10,8,5,7,11,7,10,11,9,9,10,10,10,7,6,7],
+  "Operations":          [5,6,4,3,5,2,2,5,3,4,4,4,3,3,3,5,4,0],
+  "Product Development": [2,1,1,0,0,1,0,2,3,0,5,1,1,2,2,5,0,0],
+  "Finance":             [0,2,2,3,3,2,1,2,0,0,1,2,2,1,3,1,1,1],
+  "Financial Products":  [1,1,3,3,1,0,1,0,0,0,1,1,1,3,0,2,0,2],
+  "People":              [0,0,1,0,0,3,0,1,0,1,0,0,1,1,0,1,0,0],
+  "Counsel":             [0,1,0,0,1,0,1,0,1,1,1,1,0,1,1,1,1,1],
 };
 // Attrition % per dept per month = exits / ((HC_start+HC_end)/2) * 100
 // Calculated from real Rippling HC inicio/final + terminations files
@@ -1070,7 +1073,7 @@ const ATTR_BY_DEPT_MONTHLY = {
   "Core Engineering":      [ null, null, null, null, null, null,  0.0,  1.09, 1.09, 0.0,  3.21, 1.04],
   "FPA and Treasury":      [ 0.0,  0.0,  0.0,  3.64, 0.0,  0.0,  2.78, 2.78, 0.0,  0.0,  0.0,  2.9 ],
 };
-const ATTR_MON_LABELS = ["May  25","Jun  25","Jul  25","Aug  25","Sep  25","Oct  25","Nov  25","Dec  25","Jan  26","Feb  26","Mar  26","Apr  26","Jun  26","Aug  26","Sep  26","Oct  26","Nov  26"];
+const ATTR_MON_LABELS = ["May  25","Jun  25","Jul  25","Aug  25","Sep  25","Oct  25","Nov  25","Dec  25","Jan  26","Feb  26","Mar  26","Apr  26","Jun  26","Aug  26","Sep  26","Oct  26","Nov  26","Dec  26"];
 let attrMonthIdx = null; // kept for legacy; use attrQuarterIdx for quarterly filtering
 let attrQuarterIdx = null; // null = all quarters
 // Voluntary-only monthly rates by department (vol exits / dept HC × 100)
@@ -1097,7 +1100,7 @@ const QUARTERLY_ATTR = [
   { q:"Q1 '26", label:"Q1 2026", monthIdxs:[8,9,10], exits:55, volExits:19, avgHC:954.7, pct:5.76, volPct:1.99, partial:false },
   { q:"Q2 '26", label:"Q2 2026", monthIdxs:[11,12], exits:43, volExits:21, avgHC:1054, pct:4.08, volPct:1.99, partial:false },
   { q:"Q3 '26", label:"Q3 2026", monthIdxs:[], exits:62, volExits:29, avgHC:1150.3, pct:5.39, volPct:2.52, partial:false },
-  { q:"Q4 '26", label:"Q4 2026 (partial)", monthIdxs:[], exits:34, volExits:11, avgHC:1215.5, pct:2.8, volPct:0.90, partial:true },
+  { q:"Q4 '26", label:"Q4 2026 (partial)", monthIdxs:[], exits:45, volExits:15, avgHC:1228.3, pct:3.66, volPct:1.22, partial:true },
 ];
 // Early attrition (90 days) by cohort — quarterly view
 const EARLY_ATTR_BY_Q = [
@@ -1110,31 +1113,31 @@ const EARLY_ATTR_BY_Q = [
 const EARLY_ATTR_OVERALL = 7.4; // 34 early exits / 458 hires (Jun25–Apr26)
 const HC_BY_LEVEL = {
   // Individual levels from Rippling HC Final de mes files (May 25 – May 26 May 11)
-  "1a":     [95,105,111,108,113,114,111,110,114,119,130,88,89,96,102,114,116,118],
-  "1b":     [61,67,67,73,74,75,76,78,80,82,86,108,113,110,110,109,109,111],
-  "1c":     [89,89,87,87,87,91,90,88,88,88,89,105,104,102,99,102,101,100],
-  "2a":     [73,79,81,91,92,98,104,103,106,107,112,85,87,114,117,125,131,140],
-  "2b":     [66,74,73,73,73,74,73,73,71,74,77,94,96,106,117,118,122,127],
-  "2c":     [59,60,60,56,60,65,66,67,66,67,66,87,85,83,81,77,76,75],
-  "3a":     [68,76,80,83,85,85,84,86,97,98,110,85,88,99,97,106,110,115],
-  "3b":     [52,55,54,54,57,60,61,63,62,64,67,87,91,97,103,104,109,112],
-  "3c":     [48,50,47,48,49,51,49,49,48,49,48,57,55,53,52,53,52,54],
-  "4a":     [36,36,36,39,41,41,44,46,49,51,54,56,56,66,70,75,73,77],
-  "4b":     [30,31,34,38,39,40,42,38,39,38,39,48,50,54,56,58,59,62],
-  "4c":     [31,31,31,32,31,31,32,32,32,32,34,36,36,37,37,37,35,34],
-  "5a":     [19,21,23,23,24,25,28,29,29,28,26,29,30,35,35,34,35,36],
-  "5b":     [15,15,14,16,16,16,16,16,17,17,18,16,16,21,21,23,23,23],
-  "5c":     [13,16,15,15,15,15,15,15,15,15,15,17,17,15,14,15,15,15],
-  "6a":     [1,1,1,1,1,1,5,5,5,5,5,13,12,12,14,14,14,15],
-  "6b":     [1,1,1,1,1,1,1,1,1,1,1,2,3,4,4,4,4,5],
-  "E":      [21,21,21,22,22,22,23,21,21,21,21,22,22,20,20,20,20,20],
-  "Intern": [0,0,0,0,0,0,0,1,1,1,5,4,5,8,6,7,6,8],
+  "1a":     [95,105,111,108,113,114,111,110,114,119,130,88,89,96,102,114,116,118,122],
+  "1b":     [61,67,67,73,74,75,76,78,80,82,86,108,113,110,110,109,109,111,112],
+  "1c":     [89,89,87,87,87,91,90,88,88,88,89,105,104,102,99,102,101,100,101],
+  "2a":     [73,79,81,91,92,98,104,103,106,107,112,85,87,114,117,125,131,140,141],
+  "2b":     [66,74,73,73,73,74,73,73,71,74,77,94,96,106,117,118,122,127,130],
+  "2c":     [59,60,60,56,60,65,66,67,66,67,66,87,85,83,81,77,76,75,75],
+  "3a":     [68,76,80,83,85,85,84,86,97,98,110,85,88,99,97,106,110,115,115],
+  "3b":     [52,55,54,54,57,60,61,63,62,64,67,87,91,97,103,104,109,112,114],
+  "3c":     [48,50,47,48,49,51,49,49,48,49,48,57,55,53,52,53,52,54,53],
+  "4a":     [36,36,36,39,41,41,44,46,49,51,54,56,56,66,70,75,73,77,76],
+  "4b":     [30,31,34,38,39,40,42,38,39,38,39,48,50,54,56,58,59,62,63],
+  "4c":     [31,31,31,32,31,31,32,32,32,32,34,36,36,37,37,37,35,34,34],
+  "5a":     [19,21,23,23,24,25,28,29,29,28,26,29,30,35,35,34,35,36,37],
+  "5b":     [15,15,14,16,16,16,16,16,17,17,18,16,16,21,21,23,23,23,23],
+  "5c":     [13,16,15,15,15,15,15,15,15,15,15,17,17,15,14,15,15,15,15],
+  "6a":     [1,1,1,1,1,1,5,5,5,5,5,13,12,12,14,14,14,15,14],
+  "6b":     [1,1,1,1,1,1,1,1,1,1,1,2,3,4,4,4,4,5,4],
+  "E":      [21,21,21,22,22,22,23,21,21,21,21,22,22,20,20,20,20,20,20],
+  "Intern": [0,0,0,0,0,0,0,1,1,1,5,4,5,8,6,7,6,8,8],
 };
 const HC_BY_EMP_TYPE = {
   // Corrected from Rippling files (May 25 – May 26)
-  "Salaried, full-time": [779,830,836,859,879,904,920,919,939,955,998,1033,1039,1124,1163,1188,1204,1242],
-  "Salaried, part-time": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2],
-  "Intern":              [0,0,0,0,0,0,0,5,4,4,4,5,5,7,5,6,5,6],
+  "Salaried, full-time": [779,830,836,859,879,904,920,919,939,955,998,1033,1039,1124,1163,1188,1204,1242,1250],
+  "Salaried, part-time": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2],
+  "Intern":              [0,0,0,0,0,0,0,5,4,4,4,5,5,7,5,6,5,6,6],
 };
 // ─── MAY 2026 COUNTRY BREAKDOWN BY FILTER (from HC Final de mes May 2026) ─────
 const HC_MAY26_BY_DEPT = {
@@ -1177,18 +1180,18 @@ const HC_BY_COUNTRY = {
   // Jun 22 (index 14): from HC active employees June 22, 2026
   // Jun 29 (index 15): from HC active employees June 29, 2026 (total 1,106)
   // Jul 6/13/20 (index 16/17/18): from HC active employees weekly, July 2026
-  "Mexico":         [246,247,245,255,266,284,289,289,302,308,323,331,341,345,355,354,357,363,365,369,376,385,388,402],
-  "Brazil":         [108,120,120,121,122,125,124,129,132,136,149,156,156,160,160,160,156,157,158,157,163,166,169,169],
-  "Colombia":       [122,133,133,135,141,142,140,143,141,142,148,154,159,163,164,164,166,166,166,164,171,178,181,185],
-  "United States":  [77,78,77,79,78,77,84,83,83,84,85,87,92,94,96,97,96,99,99,98,99,102,103,104],
-  "Peru":           [63,69,72,73,73,72,73,75,73,75,78,80,84,84,84,84,86,85,87,86,87,86,84,84],
-  "South Africa":   [48,55,55,58,60,61,62,62,63,62,61,62,64,64,64,65,66,66,66,66,68,68,68,73],
-  "Ecuador":        [56,57,60,61,59,59,60,59,59,58,60,60,57,58,59,59,59,61,61,61,65,64,65,69],
-  "Philippines":    [19,31,34,36,40,42,45,44,47,50,51,60,62,65,64,65,66,67,67,69,69,67,71,77],
-  "Panama":         [34,33,32,32,31,31,31,28,27,27,28,27,27,29,27,27,27,27,27,27,26,25,24,25],
-  "Indonesia":      [0,0,1,1,1,3,4,4,8,8,8,10,14,17,18,19,22,22,23,23,30,38,41,44],
-  "China":          [4,5,5,6,6,6,6,6,6,6,7,7,7,7,6,6,6,6,6,6,6,7,7,7],
-  "India":          [3,3,3,3,3,3,3,3,3,4,5,5,6,6,6,6,6,7,7,7,9,9,9,11],
+  "Mexico":         [246,247,245,255,266,284,289,289,302,308,323,331,341,345,355,354,357,363,365,369,376,385,388,402,405],
+  "Brazil":         [108,120,120,121,122,125,124,129,132,136,149,156,156,160,160,160,156,157,158,157,163,166,169,169,170],
+  "Colombia":       [122,133,133,135,141,142,140,143,141,142,148,154,159,163,164,164,166,166,166,164,171,178,181,185,185],
+  "United States":  [77,78,77,79,78,77,84,83,83,84,85,87,92,94,96,97,96,99,99,98,99,102,103,104,102],
+  "Peru":           [63,69,72,73,73,72,73,75,73,75,78,80,84,84,84,84,86,85,87,86,87,86,84,84,85],
+  "South Africa":   [48,55,55,58,60,61,62,62,63,62,61,62,64,64,64,65,66,66,66,66,68,68,68,73,73],
+  "Ecuador":        [56,57,60,61,59,59,60,59,59,58,60,60,57,58,59,59,59,61,61,61,65,64,65,69,70],
+  "Philippines":    [19,31,34,36,40,42,45,44,47,50,51,60,62,65,64,65,66,67,67,69,69,67,71,77,77],
+  "Panama":         [34,33,32,32,31,31,31,28,27,27,28,27,27,29,27,27,27,27,27,27,26,25,24,25,25],
+  "Indonesia":      [0,0,1,1,1,3,4,4,8,8,8,10,14,17,18,19,22,22,23,23,30,38,41,44,48],
+  "China":          [4,5,5,6,6,6,6,6,6,6,7,7,7,7,6,6,6,6,6,6,6,7,7,7,7],
+  "India":          [3,3,3,3,3,3,3,3,3,4,5,5,6,6,6,6,6,7,7,7,9,9,9,11,11],
 };
 // ─── WEEKLY HC BY COUNTRY ────────────────────────────────────────────────────
 const HC_WEEKLY_COUNTRY = {
@@ -2084,8 +2087,45 @@ const WEEKLY_MOV = {
       { name:"Nicolas Restrepo", country:"Colombia", title:"Senior Software Engineer", dept:"Product Development" },
     ]
   },
+  "Dec 2026": {
+    bajas: [
+      { country:"Mexico", title:"Country Manager", dept:"Go To Market", level:"E", termType:"Voluntary", reason:"Renuncia", regrettable:"Regrettable" },
+      { country:"Philippines", title:"Finance Senior Manager", dept:"Finance", level:"4b", termType:"Involuntary", reason:"PERFORMANCE_ISSUES", regrettable:"Non-Regrettable" },
+      { country:"Brazil", title:"Sales Representative", dept:"Go To Market", level:"1a", termType:"Involuntary", reason:"Performance", regrettable:"Non-Regrettable" },
+      { country:"Mexico", title:"Revenue Growth Senior Director", dept:"Go To Market", level:"6a", termType:"Voluntary", reason:"Renuncia", regrettable:"Regrettable" },
+      { country:"Brazil", title:"Sales Representative", dept:"Go To Market", level:"1a", termType:"Involuntary", reason:"Performance", regrettable:"Non-Regrettable" },
+      { country:"United States", title:"Portfolio Manager", dept:"Financial Products", level:"3c", termType:"Voluntary", reason:"Other employment", regrettable:"Regrettable" },
+      { country:"Mexico", title:"Executive Assistant to the General Counsel", dept:"Counsel", level:"3a", termType:"Involuntary", reason:"NO_LONGER_NEEDED", regrettable:"Non-Regrettable" },
+      { country:"Mexico", title:"Operations Representative", dept:"Go To Market", level:"1c", termType:"Involuntary", reason:"Restructure | Re estructura", regrettable:"Non-Regrettable" },
+      { country:"Mexico", title:"Fraud Operations Representative -[Evening-hours] PayJoy Card", dept:"Financial Products", level:"1b", termType:"Involuntary", reason:"MISCONDUCT", regrettable:"Non-Regrettable" },
+      { country:"Mexico", title:"Marketing Coordinator", dept:"Go To Market", level:"2b", termType:"Voluntary", reason:"Other employment", regrettable:"Regrettable" },
+      { country:"Colombia", title:"Sales Representative", dept:"Go To Market", level:"1a", termType:"Involuntary", reason:"Performance", regrettable:"Non-Regrettable" },
+    ],
+    ingresos: [
+      { name:"Jeannetta Gowieto", country:"Indonesia", title:"Growth Lead", dept:"Go To Market" },
+      { name:"Jasdeep Brar", country:"United States", title:"Principal Product Manager- Identity", dept:"Product Development" },
+      { name:"Alejandra De Zela", country:"Peru", title:"Treasury Analyst", dept:"Finance" },
+      { name:"Alfredo Gutierrez", country:"Mexico", title:"Collections Tools Analyst", dept:"Operations" },
+      { name:"Lidya Kartika", country:"Indonesia", title:"Growth Lead", dept:"Go To Market" },
+      { name:"Aldo Rebollo", country:"Mexico", title:"Fraud Operations Representative", dept:"Financial Products" },
+      { name:"Kartik Nyamagoudar", country:"United States", title:"Senior Software Engineer", dept:"Product Development" },
+      { name:"Marlene Clemente", country:"Mexico", title:"Head Of Legal", dept:"Counsel" },
+      { name:"Israel Gutiérrez", country:"Mexico", title:"Clerk Support Representative", dept:"Operations" },
+      { name:"Akeem Salazar", country:"Mexico", title:"Clerk Support Representative", dept:"Operations" },
+      { name:"Camila Cabrera", country:"Brazil", title:"Sales Representative (Diversas regiões do Brasil)", dept:"Go To Market" },
+      { name:"Jhonatan Pereira", country:"Brazil", title:"Sales Representative", dept:"Go To Market" },
+      { name:"Mario Adams", country:"Mexico", title:"Senior Manager, People Operations", dept:"People" },
+      { name:"Sara Murata", country:"Brazil", title:"Inside Sales Representative", dept:"Go To Market" },
+      { name:"Gustavo Quirola", country:"Ecuador", title:"Sales Representative", dept:"Go To Market" },
+      { name:"Jing Hermanto", country:"Indonesia", title:"Regional Sales Manager", dept:"Go To Market" },
+      { name:"Brenda garcia", country:"Mexico", title:"CRM Analyst", dept:"Operations" },
+      { name:"Ernesto Olivera", country:"Mexico", title:"Digital Experience Manager", dept:"Go To Market" },
+      { name:"Norman Chingcuanco", country:"Philippines", title:"Global Customer & Clerk Support Sr Manager", dept:"Operations" },
+      { name:"Santiago Peralta", country:"Colombia", title:"Financial Planning & Analysis Manager", dept:"Finance" },
+    ]
+  },
 };
-let activeWeek = "Nov 2026";
+let activeWeek = "Dec 2026";
 function setWeek(w) {
   activeWeek = w;
   document.querySelectorAll(".week-select").forEach(s => { s.value = w; });
@@ -2255,6 +2295,7 @@ const HC_MONTHLY = [
   { label:"Sep 26",  hc:1195, q:"Q3-2026" },
   { label:"Oct 26",  hc:1210, q:"Q4-2026" },
   { label:"Nov 26",  hc:1250, q:"Q4-2026" },
+  { label:"Dec 26",  hc:1258, q:"Q4-2026" },
 ];
 let activeHCQ = 'all';
 function renderHCSparkline() {
@@ -2360,12 +2401,12 @@ function updateKPIHC() {
   }
   // update visible banner
   if (!depto && !nivel && !emptype) {
-    document.getElementById("kpi-hc").textContent = "1,250";
-    document.getElementById("kpi-hc-delta-val").textContent = "+35.1%";
-    document.getElementById("kpi-hc-note").textContent = "+325 vs Dec 2025";
-    document.getElementById("hc-banner-num").textContent = "1,250";
-    document.getElementById("hc-banner-delta").textContent = "+40 vs Oct · +3.3%";
-    document.getElementById("hc-banner-period").textContent = "Nov 30, 2026";
+    document.getElementById("kpi-hc").textContent = "1,258";
+    document.getElementById("kpi-hc-delta-val").textContent = "+36.0%";
+    document.getElementById("kpi-hc-note").textContent = "+333 vs Dec 2025";
+    document.getElementById("hc-banner-num").textContent = "1,258";
+    document.getElementById("hc-banner-delta").textContent = "+8 vs Nov · +0.6%";
+    document.getElementById("hc-banner-period").textContent = "Dec 14, 2026";
   } else {
     const prevLabel = prev ? prev.label : "";
     const absDelta = prev ? hc - prev.hc : 0;
@@ -2926,23 +2967,23 @@ const ATTRITION_RAW_DATA = [
 // Periods: [0]=Dec25, [1]=Jan26, [2]=Feb26, [3]=Mar26, [4]=Apr26
 // [count, rate%]  — null rate = dept renaming, HC denominator unreliable
 const MONTHLY_BY_DEPT = {
-  "Go To Market":        [[1,0.25],[1,0.24],[5,1.11],[2,0.43],[1,0.20],[4,0.78],[2,0.37], [1,0.18], [2,0.35], [0,0.0], [0,0.0], [1,0.16]],
-  "Finance":             [[1,1.47],[0,0.0], [0,0.0], [1,1.41],[2,2.72],[0,0.0],[0,0.0], [0,0.0], [1,1.30], [1,1.3], [1,1.28], [0,0.0]],
-  "Financial Products":  [[0,0.0], [0,0.0], [0,0.0], [1,2.0], [2,3.96],[0,0.0],[1,1.87], [0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0]],
-  "Product Development": [[2,null],[0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0],[1,0.62], [1,0.62], [0,0.0], [0,0.0], [2,1.16], [0,0.0]],
-  "Operations":          [[1,0.53],[1,0.53],[0,0.0], [0,0.0], [0,0.0], [0,0.0],[1,0.49], [1,0.48], [1,0.46], [0,0.0], [0,0.0], [0,0.0]],
-  "Counsel":             [[0,0.0], [1,null],[0,0.0], [0,0.0], [1,5.0], [0,0.0],[0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0]],
-  "People":              [[1,3.45],[0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0],[0,0.0], [0,0.0], [1,2.22], [0,0.0], [0,0.0], [0,0.0]],
+  "Go To Market":        [[1,0.25],[1,0.24],[5,1.11],[2,0.43],[1,0.20],[4,0.78],[2,0.37], [1,0.18], [2,0.35], [0,0.0], [0,0.0], [1,0.16], [3,0.49]],
+  "Finance":             [[1,1.47],[0,0.0], [0,0.0], [1,1.41],[2,2.72],[0,0.0],[0,0.0], [0,0.0], [1,1.30], [1,1.3], [1,1.28], [0,0.0], [0,0.0]],
+  "Financial Products":  [[0,0.0], [0,0.0], [0,0.0], [1,2.0], [2,3.96],[0,0.0],[1,1.87], [0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0], [1,1.59]],
+  "Product Development": [[2,null],[0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0],[1,0.62], [1,0.62], [0,0.0], [0,0.0], [2,1.16], [0,0.0], [0,0.0]],
+  "Operations":          [[1,0.53],[1,0.53],[0,0.0], [0,0.0], [0,0.0], [0,0.0],[1,0.49], [1,0.48], [1,0.46], [0,0.0], [0,0.0], [0,0.0], [0,0.0]],
+  "Counsel":             [[0,0.0], [1,null],[0,0.0], [0,0.0], [1,5.0], [0,0.0],[0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0]],
+  "People":              [[1,3.45],[0,0.0], [0,0.0], [0,0.0], [0,0.0], [0,0.0],[0,0.0], [0,0.0], [1,2.22], [0,0.0], [0,0.0], [0,0.0], [0,0.0]],
 };
 // null rate = dept was renamed mid-year (Legal→Counsel, Engineering→ProdDev), denominator unreliable
 const ATTRITION_BY_DEPT = {
-  "Go To Market":        [{count:4,rate:0.97}, {count:5,rate:1.21}, {count:7,rate:1.65}, {count:8,rate:1.79}, {count:8,rate:1.70}, {count:7,rate:1.42}, {count:7,rate:1.36}, {count:7,rate:1.33}, {count:5,rate:0.87}, {count:3,rate:0.52}, {count:2,rate:0.34}, {count:1,rate:0.16}],
-  "Finance":             [{count:2,rate:2.94}, {count:1,rate:1.47}, {count:1,rate:1.46}, {count:1,rate:1.44}, {count:3,rate:4.21}, {count:3,rate:4.66}, {count:2,rate:2.86}, {count:0,rate:0.0}, {count:1,rate:1.30}, {count:2,rate:2.6}, {count:3,rate:3.85}, {count:2,rate:2.44}],
-  "Financial Products":  [{count:0,rate:0.0},  {count:0,rate:0.0},  {count:0,rate:0.0},  {count:1,rate:2.08}, {count:3,rate:6.04}, {count:3,rate:9.38}, {count:3,rate:7.38}, {count:1,rate:2.07}, {count:1,rate:1.69}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}],
-  "Product Development": [{count:2,rate:null},  {count:2,rate:null},  {count:2,rate:null},  {count:0,rate:0.0},  {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:0.71}, {count:2,rate:1.3}, {count:2,rate:1.18}, {count:1,rate:0.57}, {count:2,rate:1.16}, {count:2,rate:1.12}],
-  "Operations":          [{count:1,rate:0.53}, {count:2,rate:1.06}, {count:2,rate:1.05}, {count:1,rate:0.52}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:0.54}, {count:2,rate:1.01}, {count:3,rate:1.38}, {count:2,rate:0.88}, {count:1,rate:0.43}, {count:0,rate:0.0}],
-  "Counsel":             [{count:0,rate:0.0},  {count:1,rate:null},  {count:1,rate:null},  {count:1,rate:null},  {count:1,rate:4.96}, {count:1,rate:5.26}, {count:1,rate:4.58}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}],
-  "People":              [{count:1,rate:3.70}, {count:1,rate:3.47}, {count:1,rate:3.26}, {count:0,rate:0.0},  {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:2.22}, {count:1,rate:2.17}, {count:1,rate:2.22}, {count:0,rate:0.0}],
+  "Go To Market":        [{count:4,rate:0.97}, {count:5,rate:1.21}, {count:7,rate:1.65}, {count:8,rate:1.79}, {count:8,rate:1.70}, {count:7,rate:1.42}, {count:7,rate:1.36}, {count:7,rate:1.33}, {count:5,rate:0.87}, {count:3,rate:0.52}, {count:2,rate:0.34}, {count:1,rate:0.16}, {count:4,rate:0.66}],
+  "Finance":             [{count:2,rate:2.94}, {count:1,rate:1.47}, {count:1,rate:1.46}, {count:1,rate:1.44}, {count:3,rate:4.21}, {count:3,rate:4.66}, {count:2,rate:2.86}, {count:0,rate:0.0}, {count:1,rate:1.30}, {count:2,rate:2.6}, {count:3,rate:3.85}, {count:2,rate:2.44}, {count:1,rate:1.2}],
+  "Financial Products":  [{count:0,rate:0.0},  {count:0,rate:0.0},  {count:0,rate:0.0},  {count:1,rate:2.08}, {count:3,rate:6.04}, {count:3,rate:9.38}, {count:3,rate:7.38}, {count:1,rate:2.07}, {count:1,rate:1.69}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:1.59}],
+  "Product Development": [{count:2,rate:null},  {count:2,rate:null},  {count:2,rate:null},  {count:0,rate:0.0},  {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:0.71}, {count:2,rate:1.3}, {count:2,rate:1.18}, {count:1,rate:0.57}, {count:2,rate:1.16}, {count:2,rate:1.12}, {count:2,rate:1.14}],
+  "Operations":          [{count:1,rate:0.53}, {count:2,rate:1.06}, {count:2,rate:1.05}, {count:1,rate:0.52}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:0.54}, {count:2,rate:1.01}, {count:3,rate:1.38}, {count:2,rate:0.88}, {count:1,rate:0.43}, {count:0,rate:0.0}, {count:0,rate:0.0}],
+  "Counsel":             [{count:0,rate:0.0},  {count:1,rate:null},  {count:1,rate:null},  {count:1,rate:null},  {count:1,rate:4.96}, {count:1,rate:5.26}, {count:1,rate:4.58}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}],
+  "People":              [{count:1,rate:3.70}, {count:1,rate:3.47}, {count:1,rate:3.26}, {count:0,rate:0.0},  {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:0,rate:0.0}, {count:1,rate:2.22}, {count:1,rate:2.17}, {count:1,rate:2.22}, {count:0,rate:0.0}, {count:0,rate:0.0}],
 };
 // ─── ATTRITION BY COUNTRY (computed from Drive HC snapshots + master terminations) ───
 const ATTRITION_BY_COUNTRY = {
@@ -2983,6 +3024,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:3,reg:0,nr:3,vol:0,inv:3,hc:169.0}, l2:{tot:1,reg:0,nr:1,vol:0,inv:1,hc:106.0},
       qVolL2:2,qHcL2:104.7,qAttr:1.91, qRegAll:0,qHcRegAll:167.0,qAttrReg:0.0, qRegL2:0,qHcRegL2:104.7,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:2,reg:0,nr:2,vol:0,inv:2,hc:169.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:107.0},
+      qVolL2:1,qHcL2:105.8,qAttr:0.95, qRegAll:0,qHcRegAll:168.7,qAttrReg:0.0, qRegL2:0,qHcRegL2:105.8,qAttrRegL2:0.0 },
   ],
   "China": [
     { period:"December 2025", q:"Q4 2025",
@@ -3021,6 +3065,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:7.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:7.0},
       qVolL2:0,qHcL2:6.8,qAttr:0.0, qRegAll:0,qHcRegAll:6.8,qAttrReg:0.0, qRegL2:0,qHcRegL2:6.8,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:7.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:7.0},
+      qVolL2:0,qHcL2:7.0,qAttr:0.0, qRegAll:0,qHcRegAll:7.0,qAttrReg:0.0, qRegL2:0,qHcRegL2:7.0,qAttrRegL2:0.0 },
   ],
   "Colombia": [
     { period:"December 2025", q:"Q4 2025",
@@ -3059,6 +3106,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:2,reg:0,nr:2,vol:1,inv:1,hc:183.0}, l2:{tot:1,reg:0,nr:1,vol:1,inv:0,hc:144.5},
       qVolL2:2,qHcL2:140.3,qAttr:1.43, qRegAll:1,qHcRegAll:178.8,qAttrReg:0.56, qRegL2:1,qHcRegL2:140.3,qAttrRegL2:0.71 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:1,reg:0,nr:1,vol:0,inv:1,hc:185.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:147.5},
+      qVolL2:2,qHcL2:144.2,qAttr:1.39, qRegAll:1,qHcRegAll:182.3,qAttrReg:0.55, qRegL2:1,qHcRegL2:144.2,qAttrRegL2:0.69 },
   ],
   "Ecuador": [
     { period:"December 2025", q:"Q4 2025",
@@ -3097,6 +3147,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:67.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:42.5},
       qVolL2:0,qHcL2:41.2,qAttr:0.0, qRegAll:0,qHcRegAll:65.3,qAttrReg:0.0, qRegL2:0,qHcRegL2:41.2,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:69.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:44.0},
+      qVolL2:0,qHcL2:42.3,qAttr:0.0, qRegAll:0,qHcRegAll:67.0,qAttrReg:0.0, qRegL2:0,qHcRegL2:42.3,qAttrRegL2:0.0 },
   ],
   "India": [
     { period:"December 2025", q:"Q4 2025",
@@ -3135,6 +3188,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:10.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:10.0},
       qVolL2:0,qHcL2:9.3,qAttr:0.0, qRegAll:0,qHcRegAll:9.3,qAttrReg:0.0, qRegL2:0,qHcRegL2:9.3,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:11.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:11.0},
+      qVolL2:0,qHcL2:10.0,qAttr:0.0, qRegAll:0,qHcRegAll:10.0,qAttrReg:0.0, qRegL2:0,qHcRegL2:10.0,qAttrRegL2:0.0 },
   ],
   "Indonesia": [
     { period:"December 2025", q:"Q4 2025",
@@ -3173,6 +3229,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:43.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:24.5},
       qVolL2:0,qHcL2:22.7,qAttr:0.0, qRegAll:0,qHcRegAll:39.2,qAttrReg:0.0, qRegL2:0,qHcRegL2:22.7,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:46.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:26.5},
+      qVolL2:0,qHcL2:24.7,qAttr:0.0, qRegAll:0,qHcRegAll:43.0,qAttrReg:0.0, qRegL2:0,qHcRegL2:24.7,qAttrRegL2:0.0 },
   ],
   "Mexico": [
     { period:"December 2025", q:"Q4 2025",
@@ -3211,6 +3270,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:3,reg:0,nr:3,vol:2,inv:1,hc:395.0}, l2:{tot:2,reg:0,nr:2,vol:1,inv:1,hc:304.5},
       qVolL2:7,qHcL2:296.5,qAttr:2.36, qRegAll:3,qHcRegAll:387.3,qAttrReg:0.77, qRegL2:3,qHcRegL2:296.5,qAttrRegL2:1.01 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:6,reg:3,nr:3,vol:3,inv:3,hc:403.5}, l2:{tot:4,reg:3,nr:1,vol:3,inv:1,hc:312.5},
+      qVolL2:7,qHcL2:304.0,qAttr:2.3, qRegAll:5,qHcRegAll:395.0,qAttrReg:1.27, qRegL2:5,qHcRegL2:304.0,qAttrRegL2:1.64 },
   ],
   "Panama": [
     { period:"December 2025", q:"Q4 2025",
@@ -3249,6 +3311,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:24.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:14.0},
       qVolL2:1,qHcL2:14.2,qAttr:7.04, qRegAll:0,qHcRegAll:24.7,qAttrReg:0.0, qRegL2:0,qHcRegL2:14.2,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:25.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:14.0},
+      qVolL2:0,qHcL2:14.0,qAttr:0.0, qRegAll:0,qHcRegAll:24.5,qAttrReg:0.0, qRegL2:0,qHcRegL2:14.0,qAttrRegL2:0.0 },
   ],
   "Peru": [
     { period:"December 2025", q:"Q4 2025",
@@ -3287,6 +3352,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:4,reg:1,nr:3,vol:2,inv:2,hc:84.0}, l2:{tot:3,reg:1,nr:2,vol:2,inv:1,hc:53.0},
       qVolL2:2,qHcL2:53.8,qAttr:3.72, qRegAll:1,qHcRegAll:84.8,qAttrReg:1.18, qRegL2:1,qHcRegL2:53.8,qAttrRegL2:1.86 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:84.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:53.5},
+      qVolL2:2,qHcL2:53.2,qAttr:3.76, qRegAll:1,qHcRegAll:84.2,qAttrReg:1.19, qRegL2:1,qHcRegL2:53.2,qAttrRegL2:1.88 },
   ],
   "Philippines": [
     { period:"December 2025", q:"Q4 2025",
@@ -3325,6 +3393,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:74.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:43.5},
       qVolL2:1,qHcL2:41.0,qAttr:2.44, qRegAll:0,qHcRegAll:70.3,qAttrReg:0.0, qRegL2:0,qHcRegL2:41.0,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:1,reg:0,nr:1,vol:0,inv:1,hc:77.0}, l2:{tot:1,reg:0,nr:1,vol:0,inv:1,hc:45.0},
+      qVolL2:0,qHcL2:43.0,qAttr:0.0, qRegAll:0,qHcRegAll:73.3,qAttrReg:0.0, qRegL2:0,qHcRegL2:43.0,qAttrRegL2:0.0 },
   ],
   "South Africa": [
     { period:"December 2025", q:"Q4 2025",
@@ -3363,6 +3434,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:70.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:48.5},
       qVolL2:0,qHcL2:47.5,qAttr:0.0, qRegAll:0,qHcRegAll:68.8,qAttrReg:0.0, qRegL2:0,qHcRegL2:47.5,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:73.0}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:50.0},
+      qVolL2:0,qHcL2:48.5,qAttr:0.0, qRegAll:0,qHcRegAll:70.5,qAttrReg:0.0, qRegL2:0,qHcRegL2:48.5,qAttrRegL2:0.0 },
   ],
   "United States": [
     { period:"December 2025", q:"Q4 2025",
@@ -3401,6 +3475,9 @@ const ATTRITION_BY_COUNTRY = {
     { period:"November 2026", q:"Q4 2026",
       all:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:103.5}, l2:{tot:0,reg:0,nr:0,vol:0,inv:0,hc:103.5},
       qVolL2:1,qHcL2:102.2,qAttr:0.98, qRegAll:0,qHcRegAll:102.2,qAttrReg:0.0, qRegL2:0,qHcRegL2:102.2,qAttrRegL2:0.0 },
+    { period:"December 2026", q:"Q4 2026",
+      all:{tot:1,reg:1,nr:0,vol:1,inv:0,hc:102.5}, l2:{tot:1,reg:1,nr:0,vol:1,inv:0,hc:102.5},
+      qVolL2:1,qHcL2:102.8,qAttr:0.97, qRegAll:1,qHcRegAll:102.8,qAttrReg:0.97, qRegL2:1,qHcRegL2:102.8,qAttrRegL2:0.97 },
   ],
 };
 function renderRawAttrTable() {
@@ -3568,6 +3645,11 @@ const ATTRITION_DRIVE_V2 = [
     qRegAll:5, qHcRegAll:1204.7, qAttrReg:0.42,
     qRegL2:5, qHcRegL2:880.2, qAttrRegL2:0.57,
     qNrAll:43, qAttrNr:3.57, qTotAll:53, qAttrTot:4.4 },
+  { period:"December 2026", q:"Q4 2026", hidden:false,
+    all:{tot:11, reg:4, nr:7, vol:4, hc:1254.0}, l2:{tot:6, reg:4, nr:2, vol:4, hc:920.5},
+    qRegAll:8, qHcRegAll:1228.3, qAttrReg:0.65,
+    qRegL2:8, qHcRegL2:899.5, qAttrRegL2:0.89,
+    qNrAll:35, qAttrNr:2.85, qTotAll:45, qAttrTot:3.66 },
 ];
 function renderDriveV2Table() {
   const el = document.getElementById('attr-raw-table');
@@ -3888,11 +3970,21 @@ const REG_TERM_NAMES = {
       "Go To Market": ["Daniel Gomez Nuñez"],
     }
   },
+  "December 2026": {
+    byCountry: {
+      "Mexico": ["Nico Schiaffino","Chelis Gonzalez","Ro Valadez"],
+      "United States": ["Victor Asiwe"],
+    },
+    byDept: {
+      "Go To Market": ["Nico Schiaffino","Chelis Gonzalez","Ro Valadez"],
+      "Financial Products": ["Victor Asiwe"],
+    }
+  },
 };
 // ─── SHARED TABLE HELPERS ─────────────────────────────────────────────────────
-const _PERIODS = ['December 2025','January 2026','February 2026','March 2026','April 2026','May 2026','June 2026','July 2026','August 2026','September 2026','October 2026','November 2026'];
+const _PERIODS = ['December 2025','January 2026','February 2026','March 2026','April 2026','May 2026','June 2026','July 2026','August 2026','September 2026','October 2026','November 2026','December 2026'];
 // HC_BY_COUNTRY index that corresponds to each _PERIODS entry (Dec25=7 … May26=12)
-const _PERIOD_HC_IDX = [7, 8, 9, 10, 11, 12, 15, 19, 20, 21, 22, 23];
+const _PERIOD_HC_IDX = [7, 8, 9, 10, 11, 12, 15, 19, 20, 21, 22, 23, 24];
 function _countBadge(v, names, hc) {
   if (v == null || v === 0) return `<span style="color:#cbd5e1;">—</span>`;
   const s = v >= 5 ? 'background:#fff1f2;color:#be123c;font-weight:700;'
